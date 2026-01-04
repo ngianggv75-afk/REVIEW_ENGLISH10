@@ -1,0 +1,98 @@
+:root {
+    --primary-color: #f39c12; /* Vàng nghệ */
+    --bg-color: #fff9e6;      /* Vàng nhạt cực nhẹ */
+    --success-color: #27ae60;
+    --error-color: #e74c3c;
+    --text-color: #2c3e50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#game-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(243, 156, 18, 0.15);
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+    border: 5px solid #f9e79f;
+}
+
+.school-header h1 { color: var(--primary-color); margin: 0; font-size: 2rem; }
+.school-header h2 { color: #d4ac0d; font-size: 1.2rem; margin-bottom: 20px; }
+
+/* Hiệu ứng Khỉ nhảy */
+.monkey-box { 
+    font-size: 60px; 
+    display: inline-block;
+    animation: monkeyJump 0.8s infinite alternate ease-in-out; 
+}
+
+@keyframes monkeyJump {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+}
+
+.speech-bubble {
+    background: #fef5e7;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 2px solid #f7dc6f;
+    font-weight: 500;
+}
+
+.question-text { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; display: block; color: var(--text-color); }
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+button.option-btn {
+    padding: 15px;
+    border: 2px solid #fdedec;
+    border-radius: 15px;
+    background: #fffdf5;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+button.option-btn:hover { 
+    background: #fcf3cf; 
+    border-color: var(--primary-color);
+    transform: scale(1.02);
+}
+
+.stats { 
+    margin-top: 25px; 
+    display: flex; 
+    justify-content: space-around; 
+    background: #fdf2e9; 
+    padding: 15px; 
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.correct { color: var(--success-color); }
+.wrong { color: var(--error-color); }
+
+.restart-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
